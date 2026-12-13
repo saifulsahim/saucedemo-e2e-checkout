@@ -1,0 +1,14 @@
+[
+    {
+        "testName": "one product",
+        "username": "standard_user",
+        "password": "secret_sauce",
+        "products": ["Sauce Labs Backpack"]
+    },
+    {
+        "testName": "two products",
+        "username": "standard_user",
+        "password": "secret_sauce",
+        "products": ["Sauce Labs Backpack", "Sauce Labs Bike Light"]
+    }
+]
