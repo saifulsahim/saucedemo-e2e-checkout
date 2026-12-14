@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test } = require('@playwright/test');
 const { POManager } = require('../pageobjects/POManager');
 const dataset = require('../utils/testData.json');
 
@@ -14,22 +14,24 @@ for (const data of dataset) {
         // 1. Login
         await loginPage.goTo();
         await loginPage.validLogin(data.username, data.password);
+        await dashboardPage.verifyPageIsOpened();
 
         // 2. Add products to the cart
         for (const product of data.products) {
             await dashboardPage.addProductToCart(product);
         }
-        await expect(dashboardPage.cartBadge).toHaveText(String(data.products.length));
+        await dashboardPage.verifyCartCount(data.products.length);
 
         // 3. Check the cart
         await dashboardPage.navigateToCart();
-        await expect(cartPage.productNames).toHaveText(data.products);
+        await cartPage.verifyProductsAreDisplayed(data.products);
 
         // 4. Checkout
         await cartPage.checkout();
         await checkoutPage.fillDetails('Test', 'User', '1207');
+        await checkoutPage.verifyOrderSummary(data.products);
         await checkoutPage.finishOrder();
-        await expect(checkoutPage.confirmationText).toHaveText('Thank you for your order!');
+        await checkoutPage.verifyOrderIsPlaced();
     });
 }
 
@@ -47,5 +49,5 @@ test('Checkout shows an error when first name is empty', async ({ page }) => {
     await cartPage.checkout();
     await checkoutPage.fillDetails('', 'User', '1207');
 
-    await expect(checkoutPage.errorMessage).toHaveText('Error: First Name is required');
+    await checkoutPage.verifyErrorMessage('Error: First Name is required');
 });

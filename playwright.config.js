@@ -6,7 +6,7 @@ module.exports = defineConfig({
     expect: {
         timeout: 5000,
     },
-    reporter: 'html',
+    reporter: [['list'], ['html', { open: 'never' }]],
     use: {
         browserName: 'chromium',
         headless: true,
